@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mt-5">Company Dashboard</h1>
+    
+    <div class="row mt-4">
+        <div class="col-md-8">
+            <h2>Your Vacancies</h2>
+        </div>
+        <div class="col-md-4">
+            <form action="{{ url_for('company.search') }}" method="GET" class="form-inline my-2 my-lg-0">
+                <input class="form-control mr-sm-2" type="search" placeholder="Search for vacancies" aria-label="Search" name="query">
+                <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="list-group mt-3">
+        {% for vacancy in vacancies %}
+            <a href="#" class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">{{ vacancy.title }}</h5>
+                </div>
+                <p class="mb-1">{{ vacancy.description }}</p>
+            </a>
+        {% else %}
+            <p>You have not posted any vacancies yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
